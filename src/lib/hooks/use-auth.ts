@@ -24,7 +24,9 @@ export function useAuth() {
         let active = true;
 
         if (!isSupabaseConfigured) {
-            setState((previous) => ({ ...previous, loading: false }));
+            queueMicrotask(() => {
+                if (active) setState((previous) => ({ ...previous, loading: false }));
+            });
             return () => {
                 active = false;
             };

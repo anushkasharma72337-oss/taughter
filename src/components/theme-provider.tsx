@@ -1,13 +1,6 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
-
-type Theme = 'light' | 'dark' | 'system';
-
-type ThemeContextValue = {
-    theme: Theme;
-    setTheme: (theme: Theme) => void;
-};
-
-const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
+import { useEffect, useState, type ReactNode } from 'react';
+import { ThemeContext } from './theme-context';
+import type { Theme } from './theme-context';
 
 export function ThemeProvider({
     children,
@@ -32,10 +25,4 @@ export function ThemeProvider({
     }, [storageKey, theme]);
 
     return <ThemeContext.Provider value={{ theme, setTheme }}>{children}</ThemeContext.Provider>;
-}
-
-export function useTheme() {
-    const context = useContext(ThemeContext);
-    if (!context) throw new Error('useTheme must be used within ThemeProvider');
-    return context;
 }
